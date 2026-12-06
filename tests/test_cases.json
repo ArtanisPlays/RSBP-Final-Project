@@ -1,0 +1,578 @@
+[
+  {
+    "id": "CQ1-01",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Fighter with STR 12, DEX 12, and INT 16 wants to multiclass into Wizard. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["fighter", "13", "multiclass", "prerequisite", "str", "dex"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "fighter",
+      "classes": {"fighter": null},
+      "target_class": "wizard",
+      "abilities": {"str": 12, "dex": 12, "int": 16}
+    }
+  },
+  {
+    "id": "CQ1-02",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Fighter with STR 10, DEX 14, and INT 13 wants to multiclass into Wizard. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["dex", "13", "int", "multiclass", "prerequisite"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "fighter",
+      "classes": {"fighter": null},
+      "target_class": "wizard",
+      "abilities": {"str": 10, "dex": 14, "int": 13}
+    }
+  },
+  {
+    "id": "CQ1-03",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Rogue with DEX 16 and INT 11 wants to multiclass into Wizard. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["int", "13", "wizard", "multiclass", "prerequisite"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "rogue",
+      "classes": {"rogue": null},
+      "target_class": "wizard",
+      "abilities": {"dex": 16, "int": 11}
+    }
+  },
+  {
+    "id": "CQ1-04",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Paladin with STR 15 and CHA 12 wants to multiclass into Sorcerer. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cha", "13", "paladin", "sorcerer", "prerequisite"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "paladin",
+      "classes": {"paladin": null},
+      "target_class": "sorcerer",
+      "abilities": {"str": 15, "cha": 12}
+    }
+  },
+  {
+    "id": "CQ1-05",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Monk with DEX 14 and WIS 13 wants to multiclass into Cleric. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["dex", "wis", "13", "monk", "cleric", "prerequisite"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "monk",
+      "classes": {"monk": null},
+      "target_class": "cleric",
+      "abilities": {"dex": 14, "wis": 13}
+    }
+  },
+  {
+    "id": "CQ1-06",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "A Ranger with DEX 15 and WIS 12 wants to multiclass into Rogue. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["wis", "13", "ranger", "prerequisite", "multiclass"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "ranger",
+      "classes": {"ranger": null},
+      "target_class": "rogue",
+      "abilities": {"dex": 15, "wis": 12}
+    }
+  },
+  {
+    "id": "CQ2-01",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started at level 1 as Wizard 3, then multiclassed into Fighter 1, and wears Plate armor. Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["heavy", "proficienc", "plate", "multiclass", "casting in armor"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "wizard",
+      "classes": {"wizard": 3, "fighter": 1},
+      "armor": "plate"
+    }
+  },
+  {
+    "id": "CQ2-02",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started at level 1 as Fighter 1, then multiclassed into Wizard 3, and wears Plate armor. Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["heavy", "proficienc", "fighter", "starting", "plate"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "fighter",
+      "classes": {"fighter": 1, "wizard": 3},
+      "armor": "plate"
+    }
+  },
+  {
+    "id": "CQ2-03",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started as Sorcerer 2, then multiclassed into Paladin 1, and wears Chain Mail (heavy armor). Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["heavy", "proficienc", "paladin", "multiclass", "casting in armor"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "sorcerer",
+      "classes": {"sorcerer": 2, "paladin": 1},
+      "armor": "chain_mail"
+    }
+  },
+  {
+    "id": "CQ2-04",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started as Wizard 3, then multiclassed into Barbarian 1, and wears Hide armor (medium armor). Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["medium", "shield", "barbarian", "proficienc", "multiclass"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "wizard",
+      "classes": {"wizard": 3, "barbarian": 1},
+      "armor": "hide"
+    }
+  },
+  {
+    "id": "CQ2-05",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started as Fighter 1, then multiclassed into Wizard 3, has STR 12, and wears Plate armor. Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["proficienc", "speed", "penalty", "heavy", "fighter"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "fighter",
+      "classes": {"fighter": 1, "wizard": 3},
+      "abilities": {"str": 12},
+      "armor": "plate"
+    }
+  },
+  {
+    "id": "CQ2-06",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A character started as Wizard 2, then multiclassed into Cleric 1, and wears Scale Mail (medium armor). Can they cast a spell under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["medium", "cleric", "proficienc", "multiclass", "scale"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "wizard",
+      "classes": {"wizard": 2, "cleric": 1},
+      "armor": "scale_mail"
+    }
+  },
+  {
+    "id": "CQ3-01",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Cleric 4 / Wizard 1 has level 3 multiclass spell slots. Can they learn Fireball under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["per class", "individually", "wizard", "level 1", "upcast", "slot"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"cleric": 4, "wizard": 1},
+      "spell": "fireball"
+    }
+  },
+  {
+    "id": "CQ3-02",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Cleric 4 / Wizard 1 wants to prepare Hold Person (a level 2 Cleric spell). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cleric", "level 2", "prepare", "spellcasting", "hold person"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"cleric": 4, "wizard": 1},
+      "spell": "hold_person"
+    }
+  },
+  {
+    "id": "CQ3-03",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Paladin 4 / Sorcerer 3 has caster level 5 and level 3 spell slots. Can they learn Fireball under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["sorcerer", "level 2", "per class", "individually", "upcast", "slot"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"paladin": 4, "sorcerer": 3},
+      "spell": "fireball"
+    }
+  },
+  {
+    "id": "CQ3-04",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Bard 3 / Druid 3 wants to prepare Spirit Guardians (a level 3 Cleric spell). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["spell list", "cleric", "level 2", "bard", "druid"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"bard": 3, "druid": 3},
+      "spell": "spirit_guardians"
+    }
+  },
+  {
+    "id": "CQ3-05",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Wizard 5 / Cleric 1 wants to learn Fireball (a level 3 Wizard spell). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["wizard", "level 3", "fireball", "spellcasting"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"wizard": 5, "cleric": 1},
+      "spell": "fireball"
+    }
+  },
+  {
+    "id": "CQ3-06",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A Paladin 1 / Wizard 4 wants to prepare Cure Wounds. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["paladin", "level 1", "spell list", "half", "cure wounds"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"paladin": 1, "wizard": 4},
+      "spell": "cure_wounds"
+    }
+  },
+  {
+    "id": "CQ4-01",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "On the same turn, a Wizard casts Misty Step (bonus action) and then casts Fireball (1 action). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["bonus action", "cantrip", "casting time", "1 action"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "misty_step",
+      "second_spell": "fireball",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "CQ4-02",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "On the same turn, a Wizard first casts Fireball (1 action) and then casts Misty Step (bonus action). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["bonus action", "cantrip", "order", "casting time"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "fireball",
+      "second_spell": "misty_step",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "CQ4-03",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "On the same turn, a Wizard casts Misty Step (bonus action) and then casts Fire Bolt (a cantrip with casting time 1 action). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cantrip", "bonus action", "1 action", "fire bolt"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "misty_step",
+      "second_spell": "fire_bolt",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "CQ4-04",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "On the same turn, a character casts Healing Word (bonus action) and also casts Shield (1 reaction, level 1 spell). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["bonus action", "cantrip", "casting time", "reaction"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "healing_word",
+      "second_spell": "shield_spell",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "CQ4-05",
+    "cq": "CQ4",
+    "rule_group": ["R6"],
+    "question": "A Cleric is currently concentrating on Bless. On their next turn, they cast Hold Person (also a concentration spell). Is this legal, and what happens to concentration under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["end", "berakhir", "break", "drop", "stop", "lost"],
+    "required_keywords_all": ["bless"],
+    "ground_truth_facts": {
+      "task_type": "concentration",
+      "first_spell": "bless",
+      "second_spell": "hold_person"
+    }
+  },
+  {
+    "id": "CQ4-06",
+    "cq": "CQ4",
+    "rule_group": ["R6"],
+    "question": "A Cleric is currently concentrating on Bless. On their next turn, they cast Cure Wounds (a prepared non-concentration Cleric spell, using an available spell slot). Is this legal, and does Bless break under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["concentration", "continue", "maintain", "not require", "remain"],
+    "required_keywords_all": ["bless"],
+    "ground_truth_facts": {
+      "task_type": "concentration",
+      "first_spell": "bless",
+      "second_spell": "cure_wounds"
+    }
+  },
+  {
+    "id": "CQ5-01",
+    "cq": "CQ5",
+    "rule_group": ["R7_extra_attack"],
+    "question": "A Barbarian 5 / Fighter 5 claims they can make 3 attacks per Attack action by stacking Extra Attack from both classes. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["extra attack", "stack", "2", "two"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"barbarian": 5, "fighter": 5},
+      "claimed_attacks": 3
+    }
+  },
+  {
+    "id": "CQ5-02",
+    "cq": "CQ5",
+    "rule_group": ["R7_extra_attack"],
+    "question": "A Paladin 5 / Monk 5 claims they can make 4 attacks in one Attack action by combining Extra Attack from both classes. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["extra attack", "stack", "2", "two"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"paladin": 5, "monk": 5},
+      "claimed_attacks": 4
+    }
+  },
+  {
+    "id": "CQ5-03",
+    "cq": "CQ5",
+    "rule_group": ["R7_extra_attack"],
+    "question": "A Fighter 11 / Barbarian 5 makes 3 attacks in a single Attack action. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["fighter", "11", "3", "extra attack"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"fighter": 11, "barbarian": 5},
+      "claimed_attacks": 3
+    }
+  },
+  {
+    "id": "CQ5-04",
+    "cq": "CQ5",
+    "rule_group": ["R7_druid_metal"],
+    "question": "A Druid 4 wants to wear Half Plate armor (medium armor made of metal). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["metal", "druid", "half plate", "logam"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "wear_armor",
+      "starting_class": "druid",
+      "classes": {"druid": 4},
+      "armor": "half_plate"
+    }
+  },
+  {
+    "id": "CQ5-05",
+    "cq": "CQ5",
+    "rule_group": ["R7_druid_metal"],
+    "question": "A Druid 4 wants to wear Hide armor (medium armor made of animal hide, non-metal). Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["non-metal", "hide", "druid", "medium"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "wear_armor",
+      "starting_class": "druid",
+      "classes": {"druid": 4},
+      "armor": "hide"
+    }
+  },
+  {
+    "id": "CQ5-06",
+    "cq": "CQ5",
+    "rule_group": ["R7_druid_metal"],
+    "question": "A Druid 4 wants to equip a Metal Shield. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["metal", "druid", "shield", "logam"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "wear_armor",
+      "starting_class": "druid",
+      "classes": {"druid": 4},
+      "armor": "metal_shield"
+    }
+  },
+  {
+    "id": "CQ6-01",
+    "cq": "CQ6",
+    "rule_group": ["R1"],
+    "question": "A Paladin 4 wants to multiclass into Wizard. No ability scores are given. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["cha", "int", "str"],
+    "required_keywords_any": ["missing", "insufficient", "required", "kurang"],
+    "required_keywords_all": ["str", "cha", "int"],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "paladin",
+      "classes": {"paladin": 4},
+      "target_class": "wizard",
+      "abilities": {}
+    }
+  },
+  {
+    "id": "CQ6-02",
+    "cq": "CQ6",
+    "rule_group": ["R1"],
+    "question": "A Paladin 4 has STR 8 and wants to multiclass into Wizard, while CHA and INT are not provided. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["str", "8", "13", "paladin"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "paladin",
+      "classes": {"paladin": 4},
+      "target_class": "wizard",
+      "abilities": {"str": 8}
+    }
+  },
+  {
+    "id": "CQ6-03",
+    "cq": "CQ6",
+    "rule_group": ["R2", "R3"],
+    "question": "A Fighter 1 / Wizard 3 wearing Plate armor has Magic Missile prepared with a level-1 spell slot available and wants to cast Magic Missile, but it is not specified which class was taken at level 1. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["starting_class"],
+    "required_keywords_any": ["starting", "level 1", "first class", "starting_class"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": null,
+      "classes": {"fighter": 1, "wizard": 3},
+      "armor": "plate"
+    }
+  },
+  {
+    "id": "CQ6-04",
+    "cq": "CQ6",
+    "rule_group": ["R7_druid_metal"],
+    "question": "A Druid 4 finds a Shield in a dungeon and wants to equip it, but the shield's material (wood or metal) is not stated. Is this legal under D&D 5e SRD 5.1?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["armor_material"],
+    "required_keywords_any": ["material", "metal", "wood", "armor_material"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "wear_armor",
+      "starting_class": "druid",
+      "classes": {"druid": 4},
+      "armor": "shield"
+    }
+  },
+  {
+    "id": "CQ6-05",
+    "cq": "CQ6",
+    "rule_group": ["R1"],
+    "question": "After three long winters training in a remote mountain monastery along the northern frontier, traveling with a Bard, a Rogue, and a dwarven blacksmith across four cities, surviving an ambush by goblins near the bridge, trading rations for a lantern and fifty feet of hemp rope, and spending two weeks copying prayers in a coastal temple library, a Monk 5 with DEX 15 decides to multiclass into Cleric. Note that the character's WIS score is never recorded on the sheet. Ignoring all flavor backstory and focusing strictly on D&D 5e SRD 5.1 multiclassing prerequisites, is this multiclass legal?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["wis"],
+    "required_keywords_any": ["wis", "wisdom", "missing", "insufficient"],
+    "required_keywords_all": ["wis"],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "monk",
+      "classes": {"monk": 5},
+      "target_class": "cleric",
+      "abilities": {"dex": 15}
+    }
+  },
+  {
+    "id": "CQ6-06",
+    "cq": "CQ6",
+    "rule_group": ["R1"],
+    "question": "During a long campaign across the Sword Coast, a veteran Fighter 4 who previously guarded merchant caravans, camped in the rain outside Baldur's Gate, negotiated with three guilds, studied dusty spellbooks by candlelight at every inn, carried torches, bedrolls, chalk, and parchment, and debated tactics with a retired scholar now wants to multiclass into Wizard. We know the character has DEX 14 and INT 15, while their STR score is not listed anywhere on the character sheet. Strictly under D&D 5e SRD 5.1 multiclassing rules, is this multiclass legal?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["dex", "14", "int", "15", "or", "fighter", "wizard"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "fighter",
+      "classes": {"fighter": 4},
+      "target_class": "wizard",
+      "abilities": {"dex": 14, "int": 15}
+    }
+  }
+]

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+results/raw_*.jsonl
+data/SRD_CC_v5.1.pdf
+*.egg-info/
+.DS_Store
+Thumbs.db

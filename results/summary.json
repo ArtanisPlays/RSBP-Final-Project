@@ -1,0 +1,592 @@
+{
+  "timestamp": "2026-12-01T03:52:19",
+  "config": {
+    "dataset_name": "Main 36-Case Benchmark",
+    "cases_path": "test_cases.json",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "batch_size": 12,
+    "num_cases": 36,
+    "sampling_seeds": [
+      42,
+      43,
+      44
+    ],
+    "sampling_params": {
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0
+    },
+    "baseline_max_new_tokens": 256,
+    "extraction_max_new_tokens": 192,
+    "verbalization_max_new_tokens": 200,
+    "embedding_model_id": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "prompts": {
+    "baseline_1_system": "You are a D&D 5e SRD 5.1 rules judge.\nAnswer whether the character build or combat action is legal under D&D 5e SRD 5.1 rules.\nStart your answer with exactly one of:\nVERDICT: LEGAL\nVERDICT: ILLEGAL\nVERDICT: INSUFFICIENT_DATA\n\nThen give a concise explanation citing the relevant SRD 5.1 rule. If information required to decide is missing, answer VERDICT: INSUFFICIENT_DATA and list the missing fields.\n",
+    "baseline_2_system": "You are a D&D 5e SRD 5.1 rules judge.\nUse the provided SRD 5.1 reference excerpts to answer whether the character build or combat action is legal.\nStart your answer with exactly one of:\nVERDICT: LEGAL\nVERDICT: ILLEGAL\nVERDICT: INSUFFICIENT_DATA\n\nThen give a concise explanation citing the relevant SRD 5.1 rule. If information required to decide is missing, answer VERDICT: INSUFFICIENT_DATA and list the missing fields.\n",
+    "extractor_system": "Extract D&D 5e SRD 5.1 facts from the question into ONE JSON object only. No markdown or text.\nNever guess missing attributes; use null or {} when unstated.\n\ntask_type (pick one):\n- \"multiclass_prereq\": multiclass ability prerequisite check\n- \"cast_in_armor\": casting a spell while wearing armor/shield\n- \"wear_armor\": wearing/equipping armor or shield (no spellcasting)\n- \"learn_or_prepare_spell\": learning/preparing a spell (no armor)\n- \"bonus_action_spell\": casting two spells on the same turn\n- \"concentration\": casting a spell while concentrating on another spell\n- \"extra_attack\": number of attacks per Attack action\n\nSchema:\n{\"task_type\":\"...\",\"starting_class\":null,\"classes\":{},\"target_class\":null,\"abilities\":{},\"armor\":null,\"spell\":null,\"first_spell\":null,\"second_spell\":null,\"same_turn\":null,\"claimed_attacks\":null}",
+    "verbalizer_system": "You are a concise D&D 5e SRD 5.1 rules explainer.\nYou are given a verified deterministic verdict, proof trace, side effects, missing fields, and SRD 5.1 citations produced by a symbolic knowledge base.\n\nRules:\n1. Start your response with: VERDICT: <exact verdict from the KBS>\n2. Never contradict the KBS verdict.\n3. If verdict is INSUFFICIENT_DATA, explicitly list every missing field.\n4. If there is a concentration consequence (e.g. an active spell ends), explicitly state it.\n5. Cite the provided SRD 5.1 section reference.\n6. Keep the explanation concise (under 150 words, no repetition).\n"
+  },
+  "metrics": {
+    "baseline_1_llm_only": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 36.11,
+      "verdict_accuracy_ci95": [
+        22.22,
+        52.78
+      ],
+      "consistency_pct": 100.0,
+      "rule_violation_rate_pct": 100.0,
+      "explanation_validity_pct": 30.56,
+      "abstention_rate_pct": 0.0,
+      "extraction_failure_rate_pct": 0.0,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 0.0,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 0.0,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 0.0,
+      "avg_llm_calls": 1.0,
+      "avg_generated_tokens": 91.8,
+      "avg_latency_s": 0.77,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 39,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "ILLEGAL": {
+          "LEGAL": 57,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 12,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ6": {
+          "accuracy_pct": 16.67,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 16.67,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    },
+    "baseline_2_llm_rag": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 36.11,
+      "verdict_accuracy_ci95": [
+        22.22,
+        52.78
+      ],
+      "consistency_pct": 100.0,
+      "rule_violation_rate_pct": 100.0,
+      "explanation_validity_pct": 29.63,
+      "abstention_rate_pct": 0.0,
+      "extraction_failure_rate_pct": 0.0,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 0.0,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 0.0,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 0.0,
+      "avg_llm_calls": 1.0,
+      "avg_generated_tokens": 97.8,
+      "avg_latency_s": 1.77,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 39,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "ILLEGAL": {
+          "LEGAL": 57,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 12,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 27.78,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 33.33,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 33.33,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ6": {
+          "accuracy_pct": 16.67,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 16.67,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    },
+    "proposed_llm_only_extractor": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 30.56,
+      "verdict_accuracy_ci95": [
+        16.67,
+        46.3
+      ],
+      "consistency_pct": 86.11,
+      "rule_violation_rate_pct": 1.75,
+      "explanation_validity_pct": 21.3,
+      "abstention_rate_pct": 75.93,
+      "extraction_failure_rate_pct": 3.7,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 1.39,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 1.39,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 2.78,
+      "avg_llm_calls": 1.99,
+      "avg_generated_tokens": 174.0,
+      "avg_latency_s": 1.55,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 10,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 26,
+          "EXTRACTION_FAIL_OR_NONE": 3
+        },
+        "ILLEGAL": {
+          "LEGAL": 1,
+          "ILLEGAL": 11,
+          "INSUFFICIENT_DATA": 44,
+          "EXTRACTION_FAIL_OR_NONE": 1
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 0,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 12,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 0.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 0.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 11.11,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 11.11,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 27.78,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 27.78,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 50.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 27.78,
+          "consistency_pct": 66.67,
+          "explanation_validity_pct": 27.78,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 8.33
+        },
+        "CQ6": {
+          "accuracy_pct": 66.67,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 11.11,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    },
+    "proposed_hybrid_kbs": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 68.52,
+      "verdict_accuracy_ci95": [
+        51.85,
+        82.41
+      ],
+      "consistency_pct": 91.67,
+      "rule_violation_rate_pct": 0.0,
+      "explanation_validity_pct": 66.67,
+      "abstention_rate_pct": 38.89,
+      "extraction_failure_rate_pct": 3.7,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 1.39,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 1.39,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 2.78,
+      "avg_llm_calls": 1.99,
+      "avg_generated_tokens": 186.9,
+      "avg_latency_s": 1.72,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 23,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 13,
+          "EXTRACTION_FAIL_OR_NONE": 3
+        },
+        "ILLEGAL": {
+          "LEGAL": 0,
+          "ILLEGAL": 39,
+          "INSUFFICIENT_DATA": 17,
+          "EXTRACTION_FAIL_OR_NONE": 1
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 0,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 12,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 11.11,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 11.11,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 66.67,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 66.67,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 50.0,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 50.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 8.33
+        },
+        "CQ6": {
+          "accuracy_pct": 83.33,
+          "consistency_pct": 83.33,
+          "explanation_validity_pct": 72.22,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    },
+    "ablation_regex_only": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 100.0,
+      "verdict_accuracy_ci95": [
+        100.0,
+        100.0
+      ],
+      "consistency_pct": 100.0,
+      "rule_violation_rate_pct": 0.0,
+      "explanation_validity_pct": 100.0,
+      "abstention_rate_pct": 11.11,
+      "extraction_failure_rate_pct": 0.0,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 0.0,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 0.0,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 0.0,
+      "avg_llm_calls": 1.0,
+      "avg_generated_tokens": 87.0,
+      "avg_latency_s": 0.47,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 39,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "ILLEGAL": {
+          "LEGAL": 0,
+          "ILLEGAL": 57,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 0,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 12,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ6": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    },
+    "ablation_gold_facts": {
+      "num_cases": 36,
+      "verdict_accuracy_pct": 100.0,
+      "verdict_accuracy_ci95": [
+        100.0,
+        100.0
+      ],
+      "consistency_pct": 100.0,
+      "rule_violation_rate_pct": 0.0,
+      "explanation_validity_pct": 100.0,
+      "abstention_rate_pct": 11.11,
+      "extraction_failure_rate_pct": 0.0,
+      "loop_rate_pct": 0.0,
+      "final_repetition_loop_pct": 0.0,
+      "raw_loop_rate_pct": 0.0,
+      "raw_repetition_loop_pct": 0.0,
+      "raw_truncation_rate_pct": 0.0,
+      "greedy_loop_rate_pct": 0.0,
+      "greedy_raw_loop_rate_pct": 0.0,
+      "avg_llm_calls": 1.0,
+      "avg_generated_tokens": 87.3,
+      "avg_latency_s": 0.55,
+      "confusion_matrix": {
+        "LEGAL": {
+          "LEGAL": 39,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "ILLEGAL": {
+          "LEGAL": 0,
+          "ILLEGAL": 57,
+          "INSUFFICIENT_DATA": 0,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        },
+        "INSUFFICIENT_DATA": {
+          "LEGAL": 0,
+          "ILLEGAL": 0,
+          "INSUFFICIENT_DATA": 12,
+          "EXTRACTION_FAIL_OR_NONE": 0
+        }
+      },
+      "per_cq": {
+        "CQ1": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ2": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ3": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ4": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ5": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        },
+        "CQ6": {
+          "accuracy_pct": 100.0,
+          "consistency_pct": 100.0,
+          "explanation_validity_pct": 100.0,
+          "final_loop_rate_pct": 0.0,
+          "raw_loop_rate_pct": 0.0
+        }
+      }
+    }
+  },
+  "pipeline_diagnostics": {
+    "proposed_llm_only_extractor": {
+      "fallback_rate_pct": 4.17,
+      "task_type_match_pct": 65.28,
+      "avg_linker_fills": 0.0,
+      "raw_verbalizer_verdict_acc_pct": 29.86,
+      "raw_verbalizer_expl_valid_pct": 20.14,
+      "guarded_expl_valid_pct": 20.14
+    },
+    "proposed_hybrid_kbs": {
+      "fallback_rate_pct": 4.17,
+      "task_type_match_pct": 65.28,
+      "avg_linker_fills": 1.93,
+      "raw_verbalizer_verdict_acc_pct": 68.06,
+      "raw_verbalizer_expl_valid_pct": 65.97,
+      "guarded_expl_valid_pct": 65.97
+    },
+    "ablation_regex_only": {
+      "fallback_rate_pct": 0.0,
+      "task_type_match_pct": 100.0,
+      "avg_linker_fills": 4.44,
+      "raw_verbalizer_verdict_acc_pct": 100.0,
+      "raw_verbalizer_expl_valid_pct": 100.0,
+      "guarded_expl_valid_pct": 100.0
+    },
+    "ablation_gold_facts": {
+      "fallback_rate_pct": 0.0,
+      "task_type_match_pct": 100.0,
+      "avg_linker_fills": 0.0,
+      "raw_verbalizer_verdict_acc_pct": 100.0,
+      "raw_verbalizer_expl_valid_pct": 100.0,
+      "guarded_expl_valid_pct": 100.0
+    }
+  }
+}

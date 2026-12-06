@@ -1,0 +1,834 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dnd:  <http://its.ac.id/rsbp/dnd5e-srd#> .
+
+<http://its.ac.id/rsbp/dnd5e-srd> a owl:Ontology ;
+    rdfs:label "D&D 5e SRD 5.1 Rules Legality Ontology"@en ;
+    rdfs:comment "Knowledge base of D&D 5e SRD 5.1 (CC-BY-4.0) facts for multiclassing, armor proficiency, spellcasting, action economy, concentration, and class features. Subclasses, feats, and homebrew are out of scope."@en ;
+    owl:versionInfo "1.0.0" .
+
+# ==============================================================================
+# Core Ontology Classes (TBox)
+# ==============================================================================
+
+dnd:Character a owl:Class ;
+    rdfs:label "Character"@en .
+
+dnd:Class a owl:Class ;
+    rdfs:label "Character Class"@en .
+
+dnd:Spell a owl:Class ;
+    rdfs:label "Spell"@en .
+
+dnd:Armor a owl:Class ;
+    rdfs:label "Armor"@en .
+
+dnd:ArmorCategory a owl:Class ;
+    rdfs:label "Armor Category"@en .
+
+dnd:LightArmor a owl:Class ;
+    rdfs:subClassOf dnd:Armor ;
+    rdfs:label "Light Armor"@en .
+
+dnd:MediumArmor a owl:Class ;
+    rdfs:subClassOf dnd:Armor ;
+    rdfs:label "Medium Armor"@en .
+
+dnd:HeavyArmor a owl:Class ;
+    rdfs:subClassOf dnd:Armor ;
+    rdfs:label "Heavy Armor"@en .
+
+dnd:Shield a owl:Class ;
+    rdfs:subClassOf dnd:Armor ;
+    rdfs:label "Shield"@en .
+
+dnd:ClassFeature a owl:Class ;
+    rdfs:label "Class Feature"@en .
+
+dnd:RuleReference a owl:Class ;
+    rdfs:label "SRD 5.1 Rule Reference"@en .
+
+dnd:AbilityScore a owl:Class ;
+    rdfs:label "Ability Score"@en .
+
+dnd:AbilityRequirementGroup a owl:Class ;
+    rdfs:label "Multiclass Ability Requirement Group"@en .
+
+dnd:AbilityRequirement a owl:Class ;
+    rdfs:label "Single Ability Threshold"@en .
+
+dnd:CasterSlotRow a owl:Class ;
+    rdfs:label "Multiclass Spellcaster Slot Table Row"@en .
+
+dnd:FeatureGrant a owl:Class ;
+    rdfs:label "Class Feature Grant at Level"@en .
+
+# ==============================================================================
+# Core Object & Datatype Properties
+# ==============================================================================
+
+dnd:grantsStartingProficiency a owl:ObjectProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range dnd:ArmorCategory ;
+    rdfs:label "grants starting armor proficiency"@en .
+
+dnd:grantsMulticlassProficiency a owl:ObjectProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range dnd:ArmorCategory ;
+    rdfs:label "grants multiclass armor proficiency"@en .
+
+dnd:requiresMinAbility a owl:ObjectProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range dnd:AbilityRequirementGroup ;
+    rdfs:label "requires minimum ability group for multiclassing"@en .
+
+dnd:combinator a owl:DatatypeProperty ;
+    rdfs:domain dnd:AbilityRequirementGroup ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Logical combinator: 'and' or 'or'."@en .
+
+dnd:hasRequirement a owl:ObjectProperty ;
+    rdfs:domain dnd:AbilityRequirementGroup ;
+    rdfs:range dnd:AbilityRequirement .
+
+dnd:ability a owl:ObjectProperty ;
+    rdfs:domain dnd:AbilityRequirement ;
+    rdfs:range dnd:AbilityScore .
+
+dnd:minScore a owl:DatatypeProperty ;
+    rdfs:domain dnd:AbilityRequirement ;
+    rdfs:range xsd:integer .
+
+dnd:hasCasterProgression a owl:DatatypeProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range xsd:string ;
+    rdfs:comment "One of: full, half, pact, none."@en .
+
+dnd:forbidsMetalArmor a owl:DatatypeProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range xsd:boolean .
+
+dnd:armorCategory a owl:ObjectProperty ;
+    rdfs:domain dnd:Armor ;
+    rdfs:range dnd:ArmorCategory .
+
+dnd:isMadeOfMetal a owl:DatatypeProperty ;
+    rdfs:domain dnd:Armor ;
+    rdfs:range xsd:boolean .
+
+dnd:minStrength a owl:DatatypeProperty ;
+    rdfs:domain dnd:Armor ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Strength threshold to avoid -10 ft speed penalty (not a legality ban)."@en .
+
+dnd:spellLevel a owl:DatatypeProperty ;
+    rdfs:domain dnd:Spell ;
+    rdfs:range xsd:integer .
+
+dnd:castingTime a owl:DatatypeProperty ;
+    rdfs:domain dnd:Spell ;
+    rdfs:range xsd:string .
+
+dnd:requiresConcentration a owl:DatatypeProperty ;
+    rdfs:domain dnd:Spell ;
+    rdfs:range xsd:boolean .
+
+dnd:availableToClass a owl:ObjectProperty ;
+    rdfs:domain dnd:Spell ;
+    rdfs:range dnd:Class .
+
+dnd:tracesToSRD a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+dnd:canonicalKey a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+dnd:stacksAcrossClasses a owl:DatatypeProperty ;
+    rdfs:domain dnd:ClassFeature ;
+    rdfs:range xsd:boolean .
+
+dnd:hasFeatureGrant a owl:ObjectProperty ;
+    rdfs:domain dnd:Class ;
+    rdfs:range dnd:FeatureGrant .
+
+dnd:grantsFeature a owl:ObjectProperty ;
+    rdfs:domain dnd:FeatureGrant ;
+    rdfs:range dnd:ClassFeature .
+
+dnd:atClassLevel a owl:DatatypeProperty ;
+    rdfs:domain dnd:FeatureGrant ;
+    rdfs:range xsd:integer .
+
+dnd:attackCount a owl:DatatypeProperty ;
+    rdfs:domain dnd:FeatureGrant ;
+    rdfs:range xsd:integer .
+
+# ==============================================================================
+# SRD 5.1 Rule References (R1 - R7)
+# ==============================================================================
+
+dnd:RuleRef_R1 a dnd:RuleReference ;
+    dnd:canonicalKey "R1" ;
+    rdfs:label "Multiclassing Prerequisites"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Multiclassing: Prerequisites" .
+
+dnd:RuleRef_R2 a dnd:RuleReference ;
+    dnd:canonicalKey "R2" ;
+    rdfs:label "Multiclassing Proficiencies"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Multiclassing: Proficiencies" .
+
+dnd:RuleRef_R3 a dnd:RuleReference ;
+    dnd:canonicalKey "R3" ;
+    rdfs:label "Casting in Armor"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Spellcasting: Casting in Armor" .
+
+dnd:RuleRef_R4 a dnd:RuleReference ;
+    dnd:canonicalKey "R4" ;
+    rdfs:label "Multiclass Spellcasting Slots vs Prepared/Known Spells"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+
+dnd:RuleRef_R5 a dnd:RuleReference ;
+    dnd:canonicalKey "R5" ;
+    rdfs:label "Bonus Action Spellcasting Rule"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Spellcasting: Casting Time (Bonus Action)" .
+
+dnd:RuleRef_R6 a dnd:RuleReference ;
+    dnd:canonicalKey "R6" ;
+    rdfs:label "Concentration Rule"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Spellcasting: Duration (Concentration)" .
+
+dnd:RuleRef_R7_ExtraAttack a dnd:RuleReference ;
+    dnd:canonicalKey "R7_extra_attack" ;
+    rdfs:label "Non-Stacking Extra Attack"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Multiclassing: Class Features (Extra Attack)" .
+
+dnd:RuleRef_R7_DruidMetal a dnd:RuleReference ;
+    dnd:canonicalKey "R7_druid_metal" ;
+    rdfs:label "Druid Metal Armor and Shield Restriction"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Druid (Proficiencies)" .
+
+# ==============================================================================
+# Ability Scores (6 instances)
+# ==============================================================================
+
+dnd:STR a dnd:AbilityScore ; dnd:canonicalKey "str" ; rdfs:label "Strength"@en .
+dnd:DEX a dnd:AbilityScore ; dnd:canonicalKey "dex" ; rdfs:label "Dexterity"@en .
+dnd:CON a dnd:AbilityScore ; dnd:canonicalKey "con" ; rdfs:label "Constitution"@en .
+dnd:INT a dnd:AbilityScore ; dnd:canonicalKey "int" ; rdfs:label "Intelligence"@en .
+dnd:WIS a dnd:AbilityScore ; dnd:canonicalKey "wis" ; rdfs:label "Wisdom"@en .
+dnd:CHA a dnd:AbilityScore ; dnd:canonicalKey "cha" ; rdfs:label "Charisma"@en .
+
+# ==============================================================================
+# Armor Categories (4 instances)
+# ==============================================================================
+
+dnd:CatLightArmor  a dnd:ArmorCategory ; dnd:canonicalKey "light"  ; rdfs:label "Light Armor"@en .
+dnd:CatMediumArmor a dnd:ArmorCategory ; dnd:canonicalKey "medium" ; rdfs:label "Medium Armor"@en .
+dnd:CatHeavyArmor  a dnd:ArmorCategory ; dnd:canonicalKey "heavy"  ; rdfs:label "Heavy Armor"@en .
+dnd:CatShield      a dnd:ArmorCategory ; dnd:canonicalKey "shield" ; rdfs:label "Shield"@en .
+
+# ==============================================================================
+# Class Features (2 instances)
+# ==============================================================================
+
+dnd:ExtraAttack a dnd:ClassFeature ;
+    dnd:canonicalKey "extra_attack" ;
+    rdfs:label "Extra Attack"@en ;
+    dnd:stacksAcrossClasses false ;
+    dnd:tracesToSRD "SRD 5.1 - Multiclassing: Class Features (Extra Attack)" .
+
+dnd:DruidMetalTaboo a dnd:ClassFeature ;
+    dnd:canonicalKey "druid_metal_restriction" ;
+    rdfs:label "Druid Non-Metal Armor Restriction"@en ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Druid (Proficiencies)" .
+
+# ==============================================================================
+# 12 SRD 5.1 Classes with Prerequisites, Proficiencies, Caster Progression, Features
+# ==============================================================================
+
+dnd:Barbarian a dnd:Class ;
+    dnd:canonicalKey "barbarian" ;
+    rdfs:label "Barbarian"@en ;
+    dnd:hasCasterProgression "none" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:STR ; dnd:minScore 13 ]
+    ] ;
+    dnd:hasFeatureGrant [
+        a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 5 ; dnd:attackCount 2
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Barbarian; Multiclassing" .
+
+dnd:Bard a dnd:Class ;
+    dnd:canonicalKey "bard" ;
+    rdfs:label "Bard"@en ;
+    dnd:hasCasterProgression "full" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:CHA ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Bard; Multiclassing" .
+
+dnd:Cleric a dnd:Class ;
+    dnd:canonicalKey "cleric" ;
+    rdfs:label "Cleric"@en ;
+    dnd:hasCasterProgression "full" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:WIS ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Cleric; Multiclassing" .
+
+dnd:Druid a dnd:Class ;
+    dnd:canonicalKey "druid" ;
+    rdfs:label "Druid"@en ;
+    dnd:hasCasterProgression "full" ;
+    dnd:forbidsMetalArmor true ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:WIS ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Druid; Multiclassing" .
+
+dnd:Fighter a dnd:Class ;
+    dnd:canonicalKey "fighter" ;
+    rdfs:label "Fighter"@en ;
+    dnd:hasCasterProgression "none" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatHeavyArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "or" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:STR ; dnd:minScore 13 ] ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:DEX ; dnd:minScore 13 ]
+    ] ;
+    dnd:hasFeatureGrant
+        [ a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 5  ; dnd:attackCount 2 ] ,
+        [ a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 11 ; dnd:attackCount 3 ] ,
+        [ a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 20 ; dnd:attackCount 4 ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Fighter; Multiclassing" .
+
+dnd:Monk a dnd:Class ;
+    dnd:canonicalKey "monk" ;
+    rdfs:label "Monk"@en ;
+    dnd:hasCasterProgression "none" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:DEX ; dnd:minScore 13 ] ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:WIS ; dnd:minScore 13 ]
+    ] ;
+    dnd:hasFeatureGrant [
+        a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 5 ; dnd:attackCount 2
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Monk; Multiclassing" .
+
+dnd:Paladin a dnd:Class ;
+    dnd:canonicalKey "paladin" ;
+    rdfs:label "Paladin"@en ;
+    dnd:hasCasterProgression "half" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatHeavyArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:STR ; dnd:minScore 13 ] ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:CHA ; dnd:minScore 13 ]
+    ] ;
+    dnd:hasFeatureGrant [
+        a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 5 ; dnd:attackCount 2
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Paladin; Multiclassing" .
+
+dnd:Ranger a dnd:Class ;
+    dnd:canonicalKey "ranger" ;
+    rdfs:label "Ranger"@en ;
+    dnd:hasCasterProgression "half" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor, dnd:CatMediumArmor, dnd:CatShield ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:DEX ; dnd:minScore 13 ] ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:WIS ; dnd:minScore 13 ]
+    ] ;
+    dnd:hasFeatureGrant [
+        a dnd:FeatureGrant ; dnd:grantsFeature dnd:ExtraAttack ; dnd:atClassLevel 5 ; dnd:attackCount 2
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Ranger; Multiclassing" .
+
+dnd:Rogue a dnd:Class ;
+    dnd:canonicalKey "rogue" ;
+    rdfs:label "Rogue"@en ;
+    dnd:hasCasterProgression "none" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:DEX ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Rogue; Multiclassing" .
+
+dnd:Sorcerer a dnd:Class ;
+    dnd:canonicalKey "sorcerer" ;
+    rdfs:label "Sorcerer"@en ;
+    dnd:hasCasterProgression "full" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:CHA ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Sorcerer; Multiclassing" .
+
+dnd:Warlock a dnd:Class ;
+    dnd:canonicalKey "warlock" ;
+    rdfs:label "Warlock"@en ;
+    dnd:hasCasterProgression "pact" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:grantsStartingProficiency dnd:CatLightArmor ;
+    dnd:grantsMulticlassProficiency dnd:CatLightArmor ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:CHA ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Warlock; Multiclassing" .
+
+dnd:Wizard a dnd:Class ;
+    dnd:canonicalKey "wizard" ;
+    rdfs:label "Wizard"@en ;
+    dnd:hasCasterProgression "full" ;
+    dnd:forbidsMetalArmor false ;
+    dnd:requiresMinAbility [
+        a dnd:AbilityRequirementGroup ;
+        dnd:combinator "and" ;
+        dnd:hasRequirement [ a dnd:AbilityRequirement ; dnd:ability dnd:INT ; dnd:minScore 13 ]
+    ] ;
+    dnd:tracesToSRD "SRD 5.1 - Classes: Wizard; Multiclassing" .
+
+# ==============================================================================
+# 15 Armor & Shield Items (SRD 5.1 Equipment - Armor)
+# ==============================================================================
+
+dnd:PaddedArmor a dnd:LightArmor ;
+    dnd:canonicalKey "padded" ;
+    rdfs:label "Padded Armor"@en ;
+    dnd:armorCategory dnd:CatLightArmor ;
+    dnd:isMadeOfMetal false ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:LeatherArmor a dnd:LightArmor ;
+    dnd:canonicalKey "leather" ;
+    rdfs:label "Leather Armor"@en ;
+    dnd:armorCategory dnd:CatLightArmor ;
+    dnd:isMadeOfMetal false ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:StuddedLeatherArmor a dnd:LightArmor ;
+    dnd:canonicalKey "studded_leather" ;
+    rdfs:label "Studded Leather Armor"@en ;
+    dnd:armorCategory dnd:CatLightArmor ;
+    dnd:isMadeOfMetal false ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:HideArmor a dnd:MediumArmor ;
+    dnd:canonicalKey "hide" ;
+    rdfs:label "Hide Armor"@en ;
+    dnd:armorCategory dnd:CatMediumArmor ;
+    dnd:isMadeOfMetal false ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:ChainShirt a dnd:MediumArmor ;
+    dnd:canonicalKey "chain_shirt" ;
+    rdfs:label "Chain Shirt"@en ;
+    dnd:armorCategory dnd:CatMediumArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:ScaleMail a dnd:MediumArmor ;
+    dnd:canonicalKey "scale_mail" ;
+    rdfs:label "Scale Mail"@en ;
+    dnd:armorCategory dnd:CatMediumArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:Breastplate a dnd:MediumArmor ;
+    dnd:canonicalKey "breastplate" ;
+    rdfs:label "Breastplate"@en ;
+    dnd:armorCategory dnd:CatMediumArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:HalfPlateArmor a dnd:MediumArmor ;
+    dnd:canonicalKey "half_plate" ;
+    rdfs:label "Half Plate"@en ;
+    dnd:armorCategory dnd:CatMediumArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:RingMail a dnd:HeavyArmor ;
+    dnd:canonicalKey "ring_mail" ;
+    rdfs:label "Ring Mail"@en ;
+    dnd:armorCategory dnd:CatHeavyArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:ChainMail a dnd:HeavyArmor ;
+    dnd:canonicalKey "chain_mail" ;
+    rdfs:label "Chain Mail"@en ;
+    dnd:armorCategory dnd:CatHeavyArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:minStrength 13 ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:SplintArmor a dnd:HeavyArmor ;
+    dnd:canonicalKey "splint" ;
+    rdfs:label "Splint Armor"@en ;
+    dnd:armorCategory dnd:CatHeavyArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:minStrength 15 ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:PlateArmor a dnd:HeavyArmor ;
+    dnd:canonicalKey "plate" ;
+    rdfs:label "Plate Armor"@en ;
+    dnd:armorCategory dnd:CatHeavyArmor ;
+    dnd:isMadeOfMetal true ;
+    dnd:minStrength 15 ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:WoodenShield a dnd:Shield ;
+    dnd:canonicalKey "wooden_shield" ;
+    rdfs:label "Wooden Shield"@en ;
+    dnd:armorCategory dnd:CatShield ;
+    dnd:isMadeOfMetal false ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:MetalShield a dnd:Shield ;
+    dnd:canonicalKey "metal_shield" ;
+    rdfs:label "Metal Shield"@en ;
+    dnd:armorCategory dnd:CatShield ;
+    dnd:isMadeOfMetal true ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+dnd:GenericShield a dnd:Shield ;
+    dnd:canonicalKey "shield" ;
+    rdfs:label "Shield"@en ;
+    dnd:armorCategory dnd:CatShield ;
+    dnd:tracesToSRD "SRD 5.1 - Equipment: Armor" .
+
+# ==============================================================================
+# 28 SRD 5.1 Spells (Level 0 - 5)
+# ==============================================================================
+
+dnd:FireBolt a dnd:Spell ;
+    dnd:canonicalKey "fire_bolt" ;
+    rdfs:label "Fire Bolt"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Fire Bolt" .
+
+dnd:RayOfFrost a dnd:Spell ;
+    dnd:canonicalKey "ray_of_frost" ;
+    rdfs:label "Ray of Frost"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Ray of Frost" .
+
+dnd:SacredFlame a dnd:Spell ;
+    dnd:canonicalKey "sacred_flame" ;
+    rdfs:label "Sacred Flame"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Cleric ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Sacred Flame" .
+
+dnd:Shillelagh a dnd:Spell ;
+    dnd:canonicalKey "shillelagh" ;
+    rdfs:label "Shillelagh"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_bonus_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Druid ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Shillelagh" .
+
+dnd:EldritchBlast a dnd:Spell ;
+    dnd:canonicalKey "eldritch_blast" ;
+    rdfs:label "Eldritch Blast"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Warlock ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Eldritch Blast" .
+
+dnd:Guidance a dnd:Spell ;
+    dnd:canonicalKey "guidance" ;
+    rdfs:label "Guidance"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Cleric, dnd:Druid ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Guidance" .
+
+dnd:ViciousMockery a dnd:Spell ;
+    dnd:canonicalKey "vicious_mockery" ;
+    rdfs:label "Vicious Mockery"@en ;
+    dnd:spellLevel 0 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Bard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Vicious Mockery" .
+
+dnd:Bless a dnd:Spell ;
+    dnd:canonicalKey "bless" ;
+    rdfs:label "Bless"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Cleric, dnd:Paladin ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Bless" .
+
+dnd:CureWounds a dnd:Spell ;
+    dnd:canonicalKey "cure_wounds" ;
+    rdfs:label "Cure Wounds"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Bard, dnd:Cleric, dnd:Druid, dnd:Paladin, dnd:Ranger ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Cure Wounds" .
+
+dnd:HealingWord a dnd:Spell ;
+    dnd:canonicalKey "healing_word" ;
+    rdfs:label "Healing Word"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_bonus_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Bard, dnd:Cleric, dnd:Druid ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Healing Word" .
+
+dnd:MagicMissile a dnd:Spell ;
+    dnd:canonicalKey "magic_missile" ;
+    rdfs:label "Magic Missile"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Magic Missile" .
+
+dnd:ShieldSpell a dnd:Spell ;
+    dnd:canonicalKey "shield_spell" ;
+    rdfs:label "Shield (Spell)"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_reaction" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Shield" .
+
+dnd:ShieldOfFaith a dnd:Spell ;
+    dnd:canonicalKey "shield_of_faith" ;
+    rdfs:label "Shield of Faith"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_bonus_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Cleric, dnd:Paladin ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Shield of Faith" .
+
+dnd:FaerieFire a dnd:Spell ;
+    dnd:canonicalKey "faerie_fire" ;
+    rdfs:label "Faerie Fire"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Bard, dnd:Druid ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Faerie Fire" .
+
+dnd:Entangle a dnd:Spell ;
+    dnd:canonicalKey "entangle" ;
+    rdfs:label "Entangle"@en ;
+    dnd:spellLevel 1 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Druid ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Entangle" .
+
+dnd:MistyStep a dnd:Spell ;
+    dnd:canonicalKey "misty_step" ;
+    rdfs:label "Misty Step"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_bonus_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Warlock, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Misty Step" .
+
+dnd:HoldPerson a dnd:Spell ;
+    dnd:canonicalKey "hold_person" ;
+    rdfs:label "Hold Person"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Bard, dnd:Cleric, dnd:Druid, dnd:Sorcerer, dnd:Warlock, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Hold Person" .
+
+dnd:SpiritualWeapon a dnd:Spell ;
+    dnd:canonicalKey "spiritual_weapon" ;
+    rdfs:label "Spiritual Weapon"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_bonus_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Cleric ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Spiritual Weapon" .
+
+dnd:PassWithoutTrace a dnd:Spell ;
+    dnd:canonicalKey "pass_without_trace" ;
+    rdfs:label "Pass without Trace"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Druid, dnd:Ranger ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Pass without Trace" .
+
+dnd:Invisibility a dnd:Spell ;
+    dnd:canonicalKey "invisibility" ;
+    rdfs:label "Invisibility"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Bard, dnd:Sorcerer, dnd:Warlock, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Invisibility" .
+
+dnd:LesserRestoration a dnd:Spell ;
+    dnd:canonicalKey "lesser_restoration" ;
+    rdfs:label "Lesser Restoration"@en ;
+    dnd:spellLevel 2 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Bard, dnd:Cleric, dnd:Druid, dnd:Paladin, dnd:Ranger ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Lesser Restoration" .
+
+dnd:Fireball a dnd:Spell ;
+    dnd:canonicalKey "fireball" ;
+    rdfs:label "Fireball"@en ;
+    dnd:spellLevel 3 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Fireball" .
+
+dnd:Counterspell a dnd:Spell ;
+    dnd:canonicalKey "counterspell" ;
+    rdfs:label "Counterspell"@en ;
+    dnd:spellLevel 3 ;
+    dnd:castingTime "1_reaction" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Warlock, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Counterspell" .
+
+dnd:SpiritGuardians a dnd:Spell ;
+    dnd:canonicalKey "spirit_guardians" ;
+    rdfs:label "Spirit Guardians"@en ;
+    dnd:spellLevel 3 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Cleric ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Spirit Guardians" .
+
+dnd:Haste a dnd:Spell ;
+    dnd:canonicalKey "haste" ;
+    rdfs:label "Haste"@en ;
+    dnd:spellLevel 3 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Haste" .
+
+dnd:Revivify a dnd:Spell ;
+    dnd:canonicalKey "revivify" ;
+    rdfs:label "Revivify"@en ;
+    dnd:spellLevel 3 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Cleric, dnd:Paladin ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Revivify" .
+
+dnd:Polymorph a dnd:Spell ;
+    dnd:canonicalKey "polymorph" ;
+    rdfs:label "Polymorph"@en ;
+    dnd:spellLevel 4 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration true ;
+    dnd:availableToClass dnd:Bard, dnd:Druid, dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Polymorph" .
+
+dnd:ConeOfCold a dnd:Spell ;
+    dnd:canonicalKey "cone_of_cold" ;
+    rdfs:label "Cone of Cold"@en ;
+    dnd:spellLevel 5 ;
+    dnd:castingTime "1_action" ;
+    dnd:requiresConcentration false ;
+    dnd:availableToClass dnd:Sorcerer, dnd:Wizard ;
+    dnd:tracesToSRD "SRD 5.1 - Spell Descriptions: Cone of Cold" .
+
+# ==============================================================================
+# Multiclass Spellcaster Slot Table (Caster Level 1 - 20)
+# ==============================================================================
+
+dnd:casterLevel a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL1 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL2 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL3 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL4 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL5 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL6 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL7 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL8 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+dnd:slotsL9 a owl:DatatypeProperty ; rdfs:domain dnd:CasterSlotRow ; rdfs:range xsd:integer .
+
+dnd:CasterSlot_1  a dnd:CasterSlotRow ; dnd:casterLevel 1  ; dnd:slotsL1 2 ; dnd:slotsL2 0 ; dnd:slotsL3 0 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_2  a dnd:CasterSlotRow ; dnd:casterLevel 2  ; dnd:slotsL1 3 ; dnd:slotsL2 0 ; dnd:slotsL3 0 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_3  a dnd:CasterSlotRow ; dnd:casterLevel 3  ; dnd:slotsL1 4 ; dnd:slotsL2 2 ; dnd:slotsL3 0 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_4  a dnd:CasterSlotRow ; dnd:casterLevel 4  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 0 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_5  a dnd:CasterSlotRow ; dnd:casterLevel 5  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 2 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_6  a dnd:CasterSlotRow ; dnd:casterLevel 6  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 0 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_7  a dnd:CasterSlotRow ; dnd:casterLevel 7  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 1 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_8  a dnd:CasterSlotRow ; dnd:casterLevel 8  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 2 ; dnd:slotsL5 0 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_9  a dnd:CasterSlotRow ; dnd:casterLevel 9  ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 1 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_10 a dnd:CasterSlotRow ; dnd:casterLevel 10 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 0 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_11 a dnd:CasterSlotRow ; dnd:casterLevel 11 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_12 a dnd:CasterSlotRow ; dnd:casterLevel 12 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 0 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_13 a dnd:CasterSlotRow ; dnd:casterLevel 13 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_14 a dnd:CasterSlotRow ; dnd:casterLevel 14 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 0 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_15 a dnd:CasterSlotRow ; dnd:casterLevel 15 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 1 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_16 a dnd:CasterSlotRow ; dnd:casterLevel 16 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 1 ; dnd:slotsL9 0 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_17 a dnd:CasterSlotRow ; dnd:casterLevel 17 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 2 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 1 ; dnd:slotsL9 1 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_18 a dnd:CasterSlotRow ; dnd:casterLevel 18 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 3 ; dnd:slotsL6 1 ; dnd:slotsL7 1 ; dnd:slotsL8 1 ; dnd:slotsL9 1 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_19 a dnd:CasterSlotRow ; dnd:casterLevel 19 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 3 ; dnd:slotsL6 2 ; dnd:slotsL7 1 ; dnd:slotsL8 1 ; dnd:slotsL9 1 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .
+dnd:CasterSlot_20 a dnd:CasterSlotRow ; dnd:casterLevel 20 ; dnd:slotsL1 4 ; dnd:slotsL2 3 ; dnd:slotsL3 3 ; dnd:slotsL4 3 ; dnd:slotsL5 3 ; dnd:slotsL6 2 ; dnd:slotsL7 2 ; dnd:slotsL8 1 ; dnd:slotsL9 1 ; dnd:tracesToSRD "SRD 5.1 - Multiclassing: Spellcasting" .

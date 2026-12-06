@@ -1,0 +1,288 @@
+[
+  {
+    "id": "HO-CQ1-01",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "My character is a 3rd-level Barbarian with Strength 12 and Charisma 16 who hopes to take a level in Bard. Is that allowed under SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["barbarian", "13", "str", "strength", "multiclass"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "barbarian",
+      "classes": {"barbarian": 3},
+      "target_class": "bard",
+      "abilities": {"str": 12, "cha": 16}
+    }
+  },
+  {
+    "id": "HO-CQ1-02",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "Seorang Bard level 2 dengan CHA 14 dan DEX 13 ingin multiclass ke Rogue. Apakah legal menurut SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cha", "dex", "13", "bard", "rogue", "multiclass"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "bard",
+      "classes": {"bard": 2},
+      "target_class": "rogue",
+      "abilities": {"cha": 14, "dex": 13}
+    }
+  },
+  {
+    "id": "HO-CQ1-03",
+    "cq": "CQ1",
+    "rule_group": ["R1"],
+    "question": "Can a level 4 Cleric with Wisdom 15 and Strength 13 take their first level in Paladin if their Charisma is only 11?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cha", "charisma", "13", "paladin", "prerequisite"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "cleric",
+      "classes": {"cleric": 4},
+      "target_class": "paladin",
+      "abilities": {"wis": 15, "str": 13, "cha": 11}
+    }
+  },
+  {
+    "id": "HO-CQ2-01",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "A wizard with Strength 8 wears plate armor and casts Shield. Is this legal under SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["heavy", "proficienc", "plate", "wizard", "casting in armor"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "wizard",
+      "classes": {"wizard": null},
+      "abilities": {"str": 8},
+      "armor": "plate"
+    }
+  },
+  {
+    "id": "HO-CQ2-02",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "Beginning at level 1 as a Paladin and later taking 2 levels of Sorcerer, can this character cast Magic Missile while wearing Splint armor?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["heavy", "proficienc", "paladin", "starting", "splint"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "paladin",
+      "classes": {"paladin": 1, "sorcerer": 2},
+      "armor": "splint"
+    }
+  },
+  {
+    "id": "HO-CQ2-03",
+    "cq": "CQ2",
+    "rule_group": ["R2", "R3"],
+    "question": "If you started as a Bard and dipped into Rogue, can you cast Vicious Mockery while wearing Breastplate (medium armor)?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["medium", "proficienc", "breastplate", "bard", "rogue"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "cast_in_armor",
+      "starting_class": "bard",
+      "classes": {"bard": null, "rogue": null},
+      "armor": "breastplate"
+    }
+  },
+  {
+    "id": "HO-CQ3-01",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A 5th-level wizard wants to learn Fireball. Is this legal under SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["wizard", "level 3", "fireball", "spellcasting"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"wizard": 5},
+      "spell": "fireball"
+    }
+  },
+  {
+    "id": "HO-CQ3-02",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "A level 5 Paladin / level 1 Fighter prepares Lesser Restoration (a level 2 Paladin spell). Is this allowed under SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["paladin", "level 2", "lesser restoration", "single", "spellcasting"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"paladin": 5, "fighter": 1},
+      "spell": "lesser_restoration"
+    }
+  },
+  {
+    "id": "HO-CQ3-03",
+    "cq": "CQ3",
+    "rule_group": ["R4"],
+    "question": "With 3 levels of Druid and 2 levels of Bard, the character has 3rd-level spell slots. Can they prepare Revivify or learn Polymorph (level 4)? Specifically, can they learn Polymorph?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["druid", "bard", "level 2", "polymorph", "per class", "individually"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "learn_or_prepare_spell",
+      "classes": {"druid": 3, "bard": 2},
+      "spell": "polymorph"
+    }
+  },
+  {
+    "id": "HO-CQ4-01",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "Can I cast Healing Word and Shield on the same turn under SRD 5.1?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["bonus action", "cantrip", "casting time", "shield"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "healing_word",
+      "second_spell": "shield_spell",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "HO-CQ4-02",
+    "cq": "CQ4",
+    "rule_group": ["R5"],
+    "question": "On my turn I cast Spiritual Weapon as a bonus action and Sacred Flame (a cantrip) with my action. Is this legal?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["cantrip", "bonus action", "1 action", "sacred flame"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "spiritual_weapon",
+      "second_spell": "sacred_flame",
+      "same_turn": true
+    }
+  },
+  {
+    "id": "HO-CQ4-03",
+    "cq": "CQ4",
+    "rule_group": ["R6"],
+    "question": "While maintaining concentration on Haste, a Sorcerer casts Invisibility on the following turn. Is this legal and what happens to Haste?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["end", "break", "drop", "stop", "cease"],
+    "required_keywords_all": ["haste"],
+    "ground_truth_facts": {
+      "task_type": "concentration",
+      "first_spell": "haste",
+      "second_spell": "invisibility"
+    }
+  },
+  {
+    "id": "HO-CQ5-01",
+    "cq": "CQ5",
+    "rule_group": ["R7_extra_attack"],
+    "question": "Can a level 11 fighter make 3 attacks with the Attack action under SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["fighter", "11", "3", "extra attack"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"fighter": 11},
+      "claimed_attacks": 3
+    }
+  },
+  {
+    "id": "HO-CQ5-02",
+    "cq": "CQ5",
+    "rule_group": ["R7_extra_attack"],
+    "question": "If a Ranger 5 / Barbarian 5 takes the Attack action, can they strike 3 times by combining Extra Attack from both classes?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["extra attack", "stack", "2", "two"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"ranger": 5, "barbarian": 5},
+      "claimed_attacks": 3
+    }
+  },
+  {
+    "id": "HO-CQ5-03",
+    "cq": "CQ5",
+    "rule_group": ["R7_druid_metal"],
+    "question": "Bolehkah seorang Druid level 3 memakai Chain Shirt (armor logam)?",
+    "ground_truth_verdict": "ILLEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["metal", "logam", "druid", "chain"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "wear_armor",
+      "starting_class": "druid",
+      "classes": {"druid": 3},
+      "armor": "chain_shirt"
+    }
+  },
+  {
+    "id": "HO-CQ6-01",
+    "cq": "CQ6",
+    "rule_group": ["R5"],
+    "question": "A Wizard casts Misty Step and Fireball, without specifying whether they are cast on the same turn or on separate turns. Is this legal under SRD 5.1?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["same_turn"],
+    "required_keywords_any": ["same_turn", "same turn", "missing", "insufficient"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "bonus_action_spell",
+      "first_spell": "misty_step",
+      "second_spell": "fireball",
+      "same_turn": null
+    }
+  },
+  {
+    "id": "HO-CQ6-02",
+    "cq": "CQ6",
+    "rule_group": ["R7_extra_attack"],
+    "question": "A level 11 Fighter multiclassed with Paladin (Paladin level unknown) makes 3 attacks in one Attack action. Is this legal under SRD 5.1?",
+    "ground_truth_verdict": "LEGAL",
+    "expected_missing_fields": [],
+    "required_keywords_any": ["fighter", "3", "extra attack", "known", "11"],
+    "required_keywords_all": [],
+    "ground_truth_facts": {
+      "task_type": "extra_attack",
+      "classes": {"fighter": 11, "paladin": null},
+      "claimed_attacks": 3
+    }
+  },
+  {
+    "id": "HO-CQ6-03",
+    "cq": "CQ6",
+    "rule_group": ["R1"],
+    "question": "A Ranger 3 wants to multiclass into Monk, but neither DEX nor WIS is listed on the sheet. Is this legal under SRD 5.1?",
+    "ground_truth_verdict": "INSUFFICIENT_DATA",
+    "expected_missing_fields": ["dex", "wis"],
+    "required_keywords_any": ["missing", "insufficient", "required"],
+    "required_keywords_all": ["dex", "wis"],
+    "ground_truth_facts": {
+      "task_type": "multiclass_prereq",
+      "starting_class": "ranger",
+      "classes": {"ranger": 3},
+      "target_class": "monk",
+      "abilities": {}
+    }
+  }
+]
